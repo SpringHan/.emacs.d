@@ -715,7 +715,7 @@ When only-current is non-nil, only kill buffers belong to current project."
   (if (display-graphic-p)
       (call-process-shell-command
        (format
-        "kitty --title scratch_emacs_hire hire --start-from %s --quit-after-output"
+        "kitty --app-id float-term hire --start-from %s --quit-after-output"
         default-directory)
        nil
        0)
