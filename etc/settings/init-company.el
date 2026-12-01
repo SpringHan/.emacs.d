@@ -10,12 +10,9 @@
   :config
   (setq company-backends
         '((company-elisp company-dabbrev-code company-dabbrev company-keywords company-files company-capf))
-        company-show-numbers t
+        company-show-quick-access t
         company-idle-delay 0.2
         company-echo-delay 0.2
-        company-minimum-prefix-length 1)
-
-  (use-package company-box
-    :hook (company-mode . company-box-mode)))
+        company-minimum-prefix-length 1))
 
 (provide 'init-company)
