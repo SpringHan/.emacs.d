@@ -128,11 +128,12 @@
 
    ;; Sort lines
    "s" 'spring/replace-lines-by-length
+   "S" 'sniem-sort-numbers
 
    ;; Save project file
-   "S" 'project-file-save
-   "pc" 'project-file-open-cache
-   "po" 'project-file-open-list
+   ;; "S" 'project-file-save
+   ;; "pc" 'project-file-open-cache
+   ;; "po" 'project-file-open-list
 
    ;; Other functions
    "dc" 'spring/copy-file-path
