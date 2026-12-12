@@ -35,6 +35,7 @@
 (require 'run-code)
 (require 'pory-translate)
 (require 'project-file)
+(require 'file-history)
 (require 'init-macros)
 (setq sniem-macro-file (locate-library "init-macros"))
 (setq default-input-method "rime")

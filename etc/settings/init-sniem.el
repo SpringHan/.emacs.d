@@ -130,6 +130,9 @@
    "s" 'spring/replace-lines-by-length
    "S" 'sniem-sort-numbers
 
+   ;; File History
+   "H" 'file-history-file-list
+
    ;; Save project file
    ;; "S" 'project-file-save
    ;; "pc" 'project-file-open-cache
