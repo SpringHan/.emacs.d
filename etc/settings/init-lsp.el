@@ -23,10 +23,10 @@
          ("C-x C-l r" . lsp-bridge-rename)
          ("M-n" . lsp-bridge-popup-documentation-scroll-up)
          ("M-p" . lsp-bridge-popup-documentation-scroll-down)
-         ("C-' R" . lsp-bridge-restart-process))
+         ("C-' R" . lsp-bridge-restart-process)
+         ("C-' q" . lsp-bridge-kill-process))
   :hook
-  (after-init-hook . global-lsp-bridge-mode)
-  (emacs-lisp-mode . (lambda () (lsp-bridge-mode -1)))
+  (after-init-hook . spring/global-enable-lsp-bridge)
 
   :config
   (setq acm-enable-yas nil
@@ -41,14 +41,33 @@
 
   (define-key lsp-bridge-peek-keymap (kbd "M-l t") #'lsp-bridge-peek-through)
 
+  (defun spring/global-enable-lsp-bridge ()
+    (interactive)
+    (dolist (hook (append
+                   lsp-bridge-default-mode-hooks
+                   acm-backend-capf-mode-hooks))
+      (add-hook hook (lambda ()
+                       (add-hook 'first-change-hook #'spring/enable-lsp-bridge nil t)))))
+
+  (defun spring/enable-lsp-bridge ()
+    (interactive)
+
+    (unless (derived-mode-p 'emacs-lisp-mode)
+      (when (cl-every (lambda (pred)
+                        (lsp-bridge-check-predicate pred "global-lsp-bridge-mode"))
+                      lsp-bridge-enable-predicates)
+        (lsp-bridge-mode 1)))
+
+    (remove-hook 'first-change-hook #'spring/enable-lsp-bridge t))
+
   (defun spring/kill-lsp-error ()
-  "Insert a `.' sign to avoid unreal error caused by lsp-brideg."
-  (interactive)
-  (with-current-buffer (current-buffer)
-    (when (stringp (buffer-file-name (current-buffer)))
-      (goto-char (line-end-position))
-      (insert ".")
-      (save-buffer)))))
+    "Insert a `.' sign to avoid unreal error caused by lsp-brideg."
+    (interactive)
+    (with-current-buffer (current-buffer)
+      (when (stringp (buffer-file-name (current-buffer)))
+        (goto-char (line-end-position))
+        (insert ".")
+        (save-buffer)))))
 
 (use-package citre
   :autoload citre-project-root
