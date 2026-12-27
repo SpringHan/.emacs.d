@@ -47,7 +47,8 @@
                    lsp-bridge-default-mode-hooks
                    acm-backend-capf-mode-hooks))
       (add-hook hook (lambda ()
-                       (add-hook 'first-change-hook #'spring/enable-lsp-bridge nil t)))))
+                       (add-hook 'first-change-hook #'spring/enable-lsp-bridge nil t))))
+    (lsp-bridge-start-process))
 
   (defun spring/enable-lsp-bridge ()
     (interactive)
