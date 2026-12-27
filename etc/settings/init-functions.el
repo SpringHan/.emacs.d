@@ -721,6 +721,15 @@ When only-current is non-nil, only kill buffers belong to current project."
        0)
     (emulting '(file new-file))))
 
+(defun spring/copy-file-relative-path ()
+  "Copy file relative path. Used for AI Agent."
+  (interactive)
+  (when (buffer-file-name)
+    (let ((name (awesome-tray-buffer-name)))
+      (with-temp-buffer
+        (insert name)
+        (kill-ring-save (point-min) (point-max))))))
+
 ;;; Native Compilation
 
 (defun spring/native-compile-or-load (file &optional o3 force load)

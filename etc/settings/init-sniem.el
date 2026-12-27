@@ -96,6 +96,11 @@
 
    "a" 'align-regexp
 
+   ;; Yank
+   "y" 'nil
+   "yy" 'spring/copy-file-relative-path
+   "yf" 'spring/copy-file-path
+
    ;; Plugins Keymap
    ;; Quickrun
    "r" 'spring-run-code
@@ -139,7 +144,6 @@
    ;; "po" 'project-file-open-list
 
    ;; Other functions
-   "dc" 'spring/copy-file-path
    "Mf" 'mark-defun
    "Mh" 'mark-whole-buffer
    "fr" 'recentf-open-files
