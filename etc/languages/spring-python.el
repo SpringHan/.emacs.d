@@ -6,7 +6,16 @@
 ;;; Completing
 (use-package python-mode
   :hook (python-mode . electric-indent-local-mode)
-  :config (add-hook 'python-mode-hook (lambda () (treesit-parser-create 'python))))
+  :bind (:map python-mode-map
+              ("C-c c" . spring/edit-pyproject-file))
+  :config
+  (add-hook 'python-mode-hook (lambda () (treesit-parser-create 'python)))
+
+  (defun spring/edit-pyproject-file ()
+    (interactive)
+    (let ((root-dir (vc-root-dir 'Git)))
+      (when root-dir
+        (find-file (concat root-dir "pyproject.toml"))))))
 
 ; (gpack live-py-mode)
 

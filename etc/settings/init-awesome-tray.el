@@ -40,7 +40,7 @@ only return the buffer name."
           root)
       (if (null file)
           (buffer-name (current-buffer))
-        (setq root (vc-root-dir))
+        (setq root (vc-root-dir 'Git))
 
         (if root
             (file-relative-name file root)
